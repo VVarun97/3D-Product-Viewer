@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aura3D Studio — Technical Document</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 9mm 11mm 9mm 11mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #0f172a;
+      font-size: 8.4pt;
+      line-height: 1.38;
+      background: #ffffff;
+    }
+    .page-break { page-break-before: always; }
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 11px;
+    }
+    .hero-kicker {
+      font-size: 7pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .hero h1 {
+      margin: 0 0 3px 0;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 8.6pt;
+      color: #dbeafe;
+    }
+    .hero-meta {
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.4pt;
+      color: #e2e8f0;
+    }
+    h2 {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 7px 0 4px 0;
+      padding-bottom: 2.5px;
+      border-bottom: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 6px 0 2px 0;
+    }
+    p { margin: 3px 0; color: #334155; }
+    ul { margin: 3px 0 3px 15px; padding: 0; color: #334155; }
+    li { margin-bottom: 1.8px; font-size: 7.9pt; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 6px 0;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .card-title {
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+    .card p { font-size: 7.6pt; margin: 0; line-height: 1.33; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px 0;
+      font-size: 7.7pt;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      text-align: left;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+    td {
+      padding: 3px 7px;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+    code {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 7.2pt;
+      background: #f1f5f9;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 6.7pt;
+      line-height: 1.3;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      margin: 4px 0;
+      overflow: hidden;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      padding: 8px;
+      margin: 5px 0 8px 0;
+    }
+    .decision {
+      border-left: 3px solid #2563eb;
+      background: #f8fafc;
+      padding: 5.5px 9px;
+      margin: 4.5px 0;
+      border-radius: 0 5px 5px 0;
+    }
+    .decision strong { color: #0f172a; font-size: 8.1pt; }
+    .decision p { margin: 1.5px 0 0 0; font-size: 7.6pt; line-height: 1.34; }
+    .badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 6.7pt;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+    }
+    .b-get { background: #dcfce7; color: #166534; }
+    .b-post { background: #dbeafe; color: #1d4ed8; }
+    .b-del { background: #fee2e2; color: #991b1b; }
+    .footer {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #64748b;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .step-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 6px 9px;
+      background: #ffffff;
+    }
+    .step-box h4 {
+      margin: 0 0 2px 0;
+      font-size: 8pt;
+      color: #1e3a8a;
+    }
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 7.6pt;
+      color: #1e3a8a;
+      margin-top: 6px;
+      line-height: 1.33;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= PAGE 1 ======================= -->
+  <div class="hero">
+    <div class="hero-kicker">Technical Architecture Document · MERN + Three.js</div>
+    <h1>Aura3D Studio — 3D Product Viewer</h1>
+    <p class="hero-sub">Full-stack interactive GLB/GLTF product visualization platform with real-time PBR customization, HDRI lighting, 3D hotspot annotations, and MongoDB preset persistence.</p>
+    <div class="hero-meta">
+      <span><strong>Role:</strong> Full Stack Developer Assignment</span>
+      <span><strong>Stack:</strong> MongoDB · Express · React 19 · Node.js · Three.js</span>
+      <span><strong>Date:</strong> December 2026</span>
+    </div>
+  </div>
+
+  <h2><span class="sec-num">1</span> Objective &amp; Delivered Scope</h2>
+  <p>Aura3D Studio demonstrates end-to-end frontend, backend, and real-time 3D rendering proficiency aligned with modern product &amp; interior visualization platforms (ARnxt &amp; Design247Pro). The architecture prioritizes smooth 60fps interaction, clean separation of concerns, strict upload validation, and deployment readiness.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">3D Viewer (Mandatory)</div>
+      <p>GLB/GLTF loading via <code>GLTFLoader</code>, bounding-box auto-scaling &amp; grounding, damped <code>OrbitControls</code> (rotate, zoom, pan), ambient + shadow-casting directional lighting.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">UI Controls (Mandatory)</div>
+      <p>File button &amp; drag-and-drop model upload, background color picker with adaptive light/dark UI contrast, non-destructive wireframe topology toggle.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Bonus Enhancements</div>
+      <p>6 PBR material presets + custom texture upload, 4 procedural HDRI setups + <code>.hdr</code> upload, raycasted 3D hotspots with camera focus, PNG snapshot export.</p>
+    </div>
+  </div>
+
+  <h2><span class="sec-num">2</span> System Architecture Diagram</h2>
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 285" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Inter, sans-serif">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+        </marker>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+        </marker>
+      </defs>
+
+      <!-- Client Box -->
+      <rect x="14" y="14" width="712" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="28" y="33" font-size="10" font-weight="700" fill="#1e3a8a">FRONTEND CLIENT — React 19 + Vite 6 + Tailwind CSS v4 (Vercel / Netlify)</text>
+
+      <rect x="28" y="44" width="215" height="50" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+      <text x="135" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Studio UI Components</text>
+      <text x="135" y="79" text-anchor="middle" font-size="7.8" fill="#475569">TopBar · ControlPanel · FloatingToolbar</text>
+
+      <rect x="262" y="44" width="235" height="50" rx="7" fill="#1e3a8a" stroke="#1e3a8a"/>
+      <text x="379" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SceneManager (Pure Three.js)</text>
+      <text x="379" y="79" text-anchor="middle" font-size="7.8" fill="#bfdbfe">GLTFLoader · OrbitControls · PMREM · Raycaster</text>
+
+      <rect x="516" y="44" width="194" height="50" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+      <text x="613" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">API Service &amp; Assets</text>
+      <text x="613" y="79" text-anchor="middle" font-size="7.8" fill="#475569">fetch client · 3 Built-In .GLB Samples</text>
+
+      <!-- Internal Client Arrows -->
+      <line x1="243" y1="69" x2="260" y2="69" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+      <line x1="516" y1="69" x2="499" y2="69" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+      <!-- Network Arrows -->
+      <line x1="255" y1="106" x2="255" y2="136" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+      <text x="247" y="124" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">HTTPS JSON (Save / Fetch Settings)</text>
+      <line x1="560" y1="106" x2="560" y2="136" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="568" y="124" text-anchor="start" font-size="7.6" font-weight="600" fill="#475569">multipart/form-data (.glb / .gltf)</text>
+
+      <!-- Server Box -->
+      <rect x="14" y="138" width="712" height="72" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="28" y="156" font-size="10" font-weight="700" fill="#0f172a">BACKEND API — Node.js (ESM) + Express 4 (Render)</text>
+
+      <rect x="28" y="165" width="160" height="35" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="108" y="180" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Security Middleware</text>
+      <text x="108" y="192" text-anchor="middle" font-size="7.2" fill="#475569">Helmet CORP · CORS · RateLimit</text>
+
+      <rect x="200" y="165" width="165" height="35" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="282" y="180" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">/api/settings</text>
+      <text x="282" y="192" text-anchor="middle" font-size="7.2" fill="#475569">Validate · Save · List · Delete</text>
+
+      <rect x="377" y="165" width="165" height="35" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="459" y="180" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">/api/models</text>
+      <text x="459" y="192" text-anchor="middle" font-size="7.2" fill="#475569">Multer 2 (.glb/.gltf, 50 MB)</text>
+
+      <rect x="554" y="165" width="156" height="35" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="632" y="180" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">/uploads/* &amp; /api/health</text>
+      <text x="632" y="192" text-anchor="middle" font-size="7.2" fill="#475569">MIME headers · DB readiness</text>
+
+      <!-- Storage Arrows -->
+      <line x1="282" y1="210" x2="220" y2="232" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="459" y1="210" x2="515" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Persistence Layer -->
+      <rect x="44" y="234" width="320" height="42" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="204" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">MongoDB Atlas / Local mongod (Mongoose 8)</text>
+      <text x="204" y="266" text-anchor="middle" font-size="7.5" fill="#047857">modelassets (metadata)  ·  viewersettings (+ embedded hotspots)</text>
+
+      <rect x="384" y="234" width="312" height="42" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+      <text x="540" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Local File Storage (server/uploads/)</text>
+      <text x="540" y="266" text-anchor="middle" font-size="7.5" fill="#b45309">UUID-named .glb / .gltf binaries (S3 / R2 adapter-ready)</text>
+    </svg>
+  </div>
+
+  <h2><span class="sec-num">3</span> Technology Stack</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Layer</th>
+        <th style="width:30%;">Technologies</th>
+        <th>Engineering Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend UI</strong></td>
+        <td>React 19, Vite 6, Tailwind CSS v4, Lucide Icons</td>
+        <td>Fast HMR, crisp utility styling, adaptive light/dark glass UI, and optimized Rollup chunks (<code>three</code>, <code>react</code>, <code>index</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>3D Engine</strong></td>
+        <td>Three.js 0.172 (vanilla ESM)</td>
+        <td>Direct control over WebGL lifecycle, GPU memory disposal, <code>PMREMGenerator</code>, <code>RGBELoader</code>, and zero React 19 peer conflicts.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend API</strong></td>
+        <td>Node.js (ESM), Express 4, Multer 2</td>
+        <td>Modular controller/route/middleware pipeline with strict file extension filtering, UUID filename sanitization, and 50 MB upload cap.</td>
+      </tr>
+      <tr>
+        <td><strong>Security &amp; Ops</strong></td>
+        <td>Helmet, CORS, Morgan, <code>express-rate-limit</code></td>
+        <td>Cross-origin resource policy permits GLB fetches from Vercel to Render; rate limiter caps <code>/api</code> at 300 req / 15 min.</td>
+      </tr>
+      <tr>
+        <td><strong>Database</strong></td>
+        <td>MongoDB + Mongoose 8</td>
+        <td>Document schema matches nested viewer state (material, lighting, camera, bounded hotspots) with single-query reads and atomic writes.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Aura3D Studio — Technical Document</span>
+    <span>Page 1 of 3</span>
+  </div>
+
+  <!-- ======================= PAGE 2 ======================= -->
+  <div class="page-break"></div>
+
+  <h2><span class="sec-num">4</span> Important Engineering Decisions</h2>
+
+  <div class="decision">
+    <strong>1. Decoupled <code>SceneManager</code> Class (60fps Without React Re-Renders)</strong>
+    <p>All Three.js state—renderer, camera, <code>OrbitControls</code>, lights, loaders, raycaster—resides inside <code>client/src/three/sceneManager.js</code>. React orchestrates high-level UI state, while the <code>requestAnimationFrame</code> loop projects 3D hotspot anchors into 2D screen coordinates and updates DOM pin transforms imperatively via refs.</p>
+  </div>
+
+  <div class="decision">
+    <strong>2. Automatic Bounding-Box Normalization &amp; Grounding</strong>
+    <p>Uploaded <code>.glb</code>/<code>.gltf</code> assets vary wildly in authored scale (millimeters to meters). On load, <code>THREE.Box3.setFromObject</code> computes exact bounds, uniformly scales the model to ~1.9 world units, centers X/Z on the origin, and aligns <code>min.y</code> precisely to <code>y = 0</code> so shadows, floor grid, and camera framing always look studio-grade.</p>
+  </div>
+
+  <div class="decision">
+    <strong>3. Non-Destructive Material Overrides &amp; GPU Memory Disposal</strong>
+    <p>Original GLTF materials are cloned into a <code>Map</code> keyed by <code>mesh.uuid</code> at load time. Applying presets (Matte Clay, Ceramic, Steel, Satin Gold, Glass), custom albedo textures, or wireframe mode always derives from untouched clones and disposes previous runtime materials/geometries—preventing WebGL memory leaks and guaranteeing clean restoration.</p>
+  </div>
+
+  <div class="decision">
+    <strong>4. Procedural Zero-CDN HDRI Baking + Custom <code>.hdr</code> Upload</strong>
+    <p>Using <code>PMREMGenerator</code>, the app bakes 4 balanced lighting environments (<em>Studio Softbox</em> via <code>RoomEnvironment</code>, <em>Cool Daylight</em>, <em>Warm Sunset</em>, <em>Dark Showroom</em>) directly on the GPU with zero external CDN latency or CORS failures—while supporting real equirectangular <code>.hdr</code> files via <code>RGBELoader</code>.</p>
+  </div>
+
+  <div class="decision">
+    <strong>5. MongoDB Schema Design &amp; Connection Pool Tuning</strong>
+    <p><strong>Embed vs. Reference:</strong> <code>hotspots</code> (1:few, capped at 50 items), <code>material</code>, <code>lighting</code>, and <code>camera</code> are embedded directly inside <code>ViewerSetting</code> because they are always fetched/saved together. Large binary <code>.glb</code>/<code>.gltf</code> files live on disk (<code>server/uploads/</code>) rather than MongoDB to avoid the 16 MB document limit.<br/>
+    <strong>Indexes &amp; Pool:</strong> <code>{ createdAt: -1 }</code> indexes accelerate newest-first listing. Pool parameters target single-instance Express + Atlas M0 (<code>maxPoolSize: 10</code>, <code>minPoolSize: 1</code>, <code>serverSelectionTimeoutMS: 5000</code>, <code>socketTimeoutMS: 30000</code>, <code>maxIdleTimeMS: 60000</code>).</p>
+  </div>
+
+  <div class="decision">
+    <strong>6. Graceful Degradation &amp; Cross-Origin Asset Headers</strong>
+    <p>Helmet configures <code>crossOriginResourcePolicy: "cross-origin"</code> and static <code>/uploads</code> explicitly sets <code>model/gltf-binary</code> / <code>model/gltf+json</code> headers. If MongoDB is disconnected, <code>/api/settings</code> returns an explicit <code>503 Service Unavailable</code> instead of faking persistence, while local viewport drag-and-drop preview remains usable.</p>
+  </div>
+
+  <h2><span class="sec-num">5</span> Project Folder Structure</h2>
+  <pre>3D Product Viewer/
+├── client/                          # React 19 + Vite 6 + Tailwind CSS v4 + Three.js
+│   ├── public/models/               # Built-in binary .glb product models
+│   │   ├── designer-chair.glb       # Nord Lounge Chair (procedural glTF 2.0 binary)
+│   │   ├── studio-lamp.glb          # Halo Studio Lamp
+│   │   └── acoustic-speaker.glb     # Solis Acoustic Speaker
+│   ├── src/
+│   │   ├── components/              # TopBar, ViewerCanvas, FloatingToolbar,
+│   │   │                            # HotspotOverlay, ControlPanel, SavedConfigsTab, ToastContainer
+│   │   ├── three/                   # sceneManager.js, environmentPresets.js, materialPresets.js
+│   │   ├── services/api.js          # Fetch client for backend REST endpoints
+│   │   ├── constants/models.js      # Sample product catalog &amp; default settings
+│   │   ├── hooks/useToasts.js       # Toast notification state hook
+│   │   ├── App.jsx                  # State orchestrator &amp; keyboard shortcuts
+│   │   └── index.css                # Tailwind v4 &amp; studio slider/pin styles
+│   ├── vite.config.js               # Dev proxy (/api &amp; /uploads -&gt; :5000) &amp; manualChunks
+│   └── vercel.json                  # SPA rewrite rule for Vercel
+├── server/                          # Node.js (ESM) + Express 4 + Mongoose 8
+│   ├── src/
+│   │   ├── config/                  # env.js, db.js (pool/timeout documented)
+│   │   ├── models/                  # ModelAsset.js, ViewerSetting.js
+│   │   ├── middleware/              # upload.js (Multer 2), validate.js, errorHandler.js
+│   │   ├── controllers/             # modelController.js, settingsController.js
+│   │   ├── routes/                  # modelRoutes.js, settingsRoutes.js
+│   │   ├── app.js                   # Express factory (Helmet, CORS, RateLimit, /uploads)
+│   │   └── server.js                # Entry point &amp; graceful SIGINT/SIGTERM shutdown
+│   ├── scripts/generateSampleModels.mjs  # Pure-Node glTF 2.0 binary generator
+│   └── uploads/                     # Runtime uploaded .glb/.gltf storage (.gitkeep)
+├── docs/                            # TECHNICAL_DOCUMENT.md &amp; Technical_Document.pdf
+├── render.yaml                      # One-click Render Web Service blueprint
+└── package.json                     # Convenience workspace scripts</pre>
+
+  <div class="footer">
+    <span>Aura3D Studio — Technical Document</span>
+    <span>Page 2 of 3</span>
+  </div>
+
+  <!-- ======================= PAGE 3 ======================= -->
+  <div class="page-break"></div>
+
+  <h2><span class="sec-num">6</span> Backend REST API Reference</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:11%;">Method</th>
+        <th style="width:28%;">Endpoint</th>
+        <th>Description &amp; Payload Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-get">GET</span></td>
+        <td><code>/api/health</code></td>
+        <td>Returns service status, uptime (seconds), and live MongoDB state (<code>connected</code> / <code>disconnected</code>).</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-post">POST</span></td>
+        <td><code>/api/models/upload</code></td>
+        <td>Accepts <code>multipart/form-data</code> (field: <code>model</code>, <code>.glb</code>/<code>.gltf</code>, max 50 MB). Stores on disk, records metadata in MongoDB, returns <code>fileUrl</code> &amp; <code>relativePath</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-get">GET</span></td>
+        <td><code>/api/models</code></td>
+        <td>Lists uploaded model metadata from MongoDB sorted newest-first (supports <code>?limit=</code>).</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-del">DELETE</span></td>
+        <td><code>/api/models/:id</code></td>
+        <td>Deletes metadata record from MongoDB and removes the corresponding binary file from disk.</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-post">POST</span></td>
+        <td><code>/api/settings</code></td>
+        <td>Validates hex color, booleans, ObjectId, and hotspot bounds. Saves <code>backgroundColor</code>, <code>wireframeMode</code>, <code>material</code>, <code>lighting</code>, <code>camera</code>, <code>hotspots</code>, and <code>savedAt</code> timestamp.</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-get">GET</span></td>
+        <td><code>/api/settings</code></td>
+        <td>Fetches saved viewer configurations from MongoDB sorted newest-first (optional <code>?modelUrl=</code> filter).</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-del">DELETE</span></td>
+        <td><code>/api/settings/:id</code></td>
+        <td>Deletes a saved viewer configuration by MongoDB ObjectId.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Sample <code>POST /api/settings</code> Request Body</h3>
+  <pre>{
+  "label": "Nord Chair — Dark Showroom",
+  "modelUrl": "/models/designer-chair.glb",
+  "modelName": "Nord Lounge Chair",
+  "backgroundColor": "#11161f",
+  "wireframeMode": false,
+  "material": { "preset": "satin-gold", "color": "#d4af63", "roughness": 0.24, "metalness": 0.94 },
+  "lighting": { "environment": "showroom", "ambientIntensity": 0.35, "directionalIntensity": 2.2, "exposure": 1.15 },
+  "autoRotate": false, "showGrid": true,
+  "hotspots": [{ "id": "hs-1", "title": "Oak Frame", "position": { "x": 0.6, "y": 0.8, "z": 0 } }]
+}</pre>
+
+  <h2><span class="sec-num">7</span> Deployment Instructions</h2>
+  <div class="two-col">
+    <div class="step-box">
+      <h4>Step 1 — MongoDB Atlas (Database)</h4>
+      <ul>
+        <li>Create a free <strong>M0 Cluster</strong> on MongoDB Atlas.</li>
+        <li>Add a database user with Read/Write access.</li>
+        <li>Under <em>Network Access</em>, allow <code>0.0.0.0/0</code> (or Render egress IPs).</li>
+        <li>Copy the SRV URI into <code>MONGODB_URI</code>.</li>
+      </ul>
+    </div>
+    <div class="step-box">
+      <h4>Step 2 — Render (Node.js Backend)</h4>
+      <ul>
+        <li>Connect GitHub repo; Render detects <code>render.yaml</code>.</li>
+        <li>Root dir: <code>server</code> · Build: <code>npm install</code> · Start: <code>npm start</code>.</li>
+        <li>Set <code>NODE_ENV=production</code>, <code>MONGODB_URI</code>, <code>CLIENT_ORIGINS</code>, <code>PUBLIC_BASE_URL</code>.</li>
+        <li>Verify <code>/api/health</code> returns <code>database: "connected"</code>.</li>
+      </ul>
+    </div>
+    <div class="step-box">
+      <h4>Step 3 — Vercel / Netlify (React Frontend)</h4>
+      <ul>
+        <li>Import GitHub repo with root directory <code>client</code>.</li>
+        <li>Build command: <code>npm run build</code> · Output: <code>dist</code>.</li>
+        <li>Set <code>VITE_API_BASE_URL</code> to your live Render API URL.</li>
+        <li><code>client/vercel.json</code> handles SPA route rewrites.</li>
+      </ul>
+    </div>
+    <div class="step-box">
+      <h4>Step 4 — Local Verification</h4>
+      <ul>
+        <li><code>npm run install:all</code> installs both workspaces.</li>
+        <li>Copy <code>server/.env.example</code> → <code>server/.env</code>.</li>
+        <li>Run <code>npm run dev:server</code> and <code>npm run dev:client</code>.</li>
+        <li>Open <code>http://localhost:5173</code> (Vite proxies <code>/api</code> &amp; <code>/uploads</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Production Storage Note:</strong> Local disk storage in <code>server/uploads/</code> satisfies the assignment specification with zero external setup. On ephemeral hosts such as Render Free Tier, swapping the Multer storage adapter in <code>server/src/middleware/upload.js</code> to <strong>AWS S3</strong> or <strong>Cloudflare R2</strong> keeps uploaded <code>.glb</code> assets durable across redeploys with no API contract changes.
+  </div>
+
+  <h2><span class="sec-num">8</span> Verification &amp; Quality Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Check</th>
+        <th style="width:14%;">Status</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frontend Production Build</td>
+        <td><strong>Passed</strong></td>
+        <td><code>vite build</code> completes cleanly with split chunks (<code>react</code> 12 KB, <code>three</code> 524 KB, <code>index</code> 359 KB).</td>
+      </tr>
+      <tr>
+        <td>Procedural GLB Generation</td>
+        <td><strong>Passed</strong></td>
+        <td>All 3 sample <code>.glb</code> assets valid glTF 2.0 binary (chair 174.8 KB, lamp 211.9 KB, speaker 272.1 KB) with verified outward CCW normals.</td>
+      </tr>
+      <tr>
+        <td>Model Upload API &amp; MIME</td>
+        <td><strong>Passed</strong></td>
+        <td><code>POST /api/models/upload</code> returns <code>201</code>; <code>/uploads/*.glb</code> serves <code>model/gltf-binary</code> + CORP cross-origin header; invalid <code>.txt</code> rejected with <code>400</code>.</td>
+      </tr>
+      <tr>
+        <td>DB Health &amp; 503 Guard</td>
+        <td><strong>Passed</strong></td>
+        <td><code>GET /api/health</code> reports live DB state; <code>/api/settings</code> cleanly returns <code>503</code> when <code>MONGODB_URI</code> is unset.</td>
+      </tr>
+      <tr>
+        <td>Live Browser Visual QA</td>
+        <td><strong>Passed</strong></td>
+        <td>Verified rendering, model switching, wireframe mode, Dark Showroom HDRI, Satin Gold material, and hotspot pins.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Aura3D Studio — Technical Document · Submission Package</span>
+    <span>Page 3 of 3</span>
+  </div>
+
+</body>
+</html>
